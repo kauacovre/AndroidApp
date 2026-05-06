@@ -1,0 +1,111 @@
+package com.kauacovre.calculadoradeimc.view
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.kauacovre.calculadoradeimc.ui.theme.Blue
+import com.kauacovre.calculadoradeimc.ui.theme.Red
+import com.kauacovre.calculadoradeimc.ui.theme.White
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun Home(){
+
+    var height by remember { mutableStateOf("") }
+    var weight by remember { mutableStateOf("") }
+
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = {
+                    Text(text = "Calculadora de IMC")
+                },
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = Blue,
+                    titleContentColor = White
+                )
+            )
+        }
+    ) {paddingValues ->
+
+        Column(
+            modifier = Modifier.fillMaxSize().padding(paddingValues).background(
+                color = White
+            )
+        ) {
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween
+            ) {
+
+                 Text(
+                     text = "Altura (cm)",
+                     fontSize = 18.sp,
+                     fontWeight = FontWeight.Bold,
+                     modifier = Modifier.padding(20.dp, 100.dp,0.dp,0.dp)
+                 )
+
+                Text(
+                    text = "Peso (kg)",
+                    fontSize = 18.sp,
+                    fontWeight = FontWeight.Bold,
+                    modifier = Modifier.padding(0.dp, 100.dp,20.dp,0.dp)
+                )
+            }
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween
+            ) {
+
+                OutlinedTextField(
+                    value = height,
+                    onValueChange = {
+                        height = it
+                    },
+                    label = {
+                        Text(text = "Ex: 165")
+                    },
+                    modifier = Modifier.fillMaxWidth(0.4f).padding(20.dp,0.dp,0.dp,20.dp),
+                    keyboardOptions = KeyboardOptions(
+                        keyboardType = KeyboardType.Password
+                    )
+                )
+            }
+        }
+
+    }
+
+}
+
+@Preview
+@Composable
+private fun HomePreview(){
+    Home()
+}
